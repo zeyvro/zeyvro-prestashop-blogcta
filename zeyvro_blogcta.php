@@ -1,0 +1,100 @@
+<?php
+/**
+ * Module: zeyvro_blogcta v1.2.0
+ * Descripción: Plugin TinyMCE para insertar CTAs de producto, categorías de tienda,
+ *              categorías de blog y posts de PrestaBlog. 4 estilos (Single/Grid/Inline/Banner).
+ *              Búsqueda AJAX, colores recomendados por post, propuestas de copy.
+ * Compatible: PrestaShop 8.x + PrestaBlog 5.x
+ *
+ * v1.2.0 (2026-05-15) — Marker HTML inventariable:
+ *   - Wrapper <div class="bcta-cta bcta-cta--{style}" data-bcta-* > en los 4 generadores
+ *   - Permite SQL: SELECT id FROM prestablog_news_lang WHERE content LIKE '%data-bcta-type=%'
+ *   - data-bcta-version="3.1.0" identifica CTAs insertados con la nueva versión
+ */
+
+if (!defined('_PS_VERSION_')) {
+    exit;
+}
+
+class ZeyvroBlogcta extends Module
+{
+    public function __construct()
+    {
+        $this->name          = 'zeyvro_blogcta';
+        $this->tab           = 'administration';
+        $this->version       = '1.2.0';
+        $this->author        = 'Zeyvro';
+        $this->need_instance = 0;
+        $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => _PS_VERSION_];
+        $this->bootstrap     = true;
+
+        parent::__construct();
+
+        $this->displayName = $this->l('Zeyvro Blog CTA');
+        $this->description = $this->l('Adds a TinyMCE button to the PrestaBlog editor for inserting product, store category and blog category CTAs with one click.');
+    }
+
+    public function install(): bool
+    {
+        return parent::install()
+            && $this->registerHook('displayBackOfficeHeader');
+    }
+
+    public function uninstall(): bool
+    {
+        return parent::uninstall();
+    }
+
+    /* -----------------------------------------------------------------------
+     * HOOK: inyectar el plugin TinyMCE en el backoffice
+     * --------------------------------------------------------------------- */
+
+    public function hookDisplayBackOfficeHeader(): string
+    {
+        // Solo en páginas de PrestaBlog (edición de posts)
+        $controller = Tools::getValue('controller');
+        $configure  = Tools::getValue('configure');
+        $module     = Tools::getValue('module');
+
+        $isPrestaBlog = (
+            str_contains(strtolower($controller), 'prestablog')
+            || str_contains(strtolower($controller), 'news')
+            || $configure === 'prestablog'
+            || $module === 'prestablog'
+            || str_contains(strtolower($_SERVER['REQUEST_URI'] ?? ''), 'prestablog')
+        );
+
+        if (!$isPrestaBlog) {
+            return '';
+        }
+
+        $ajaxUrl  = $this->context->link->getAdminLink('AdminBlogCtaAjax');
+        $tokenUrl = $this->context->link->getAdminLink('AdminBlogCtaAjax', true);
+
+        // Detectar id_post del post que se está editando
+        $idPost = (int) Tools::getValue('id_prestablog_news', 0);
+        if (!$idPost) $idPost = (int) Tools::getValue('id', 0);
+
+        return '
+<link rel="stylesheet" href="' . $this->_path . 'views/css/blogcta-modal.css">
+<script>
+window.BlogCTA = {
+  ajaxUrl:  ' . json_encode($ajaxUrl) . ',
+  token:    ' . json_encode($tokenUrl) . ',
+  imgBase:  ' . json_encode(_PS_BASE_URL_ . _THEME_PROD_DIR_) . ',
+  idPost:   ' . $idPost . '
+};
+</script>
+<script src="' . $this->_path . 'views/js/blogcta-plugin.js" defer></script>
+';
+    }
+
+    /* -----------------------------------------------------------------------
+     * CONFIG PAGE (vacía — el módulo no necesita configuración)
+     * --------------------------------------------------------------------- */
+
+    public function getContent(): string
+    {
+        return $this->display(__FILE__, 'views/templates/admin/info.tpl');
+    }
+}

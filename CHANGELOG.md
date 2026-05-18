@@ -1,0 +1,56 @@
+# blogcta — CHANGELOG
+
+## v1.2.0 — 2026-05-15
+
+### Added
+- Wrapper marker en los 4 generadores HTML (`genSingle`, `genGrid`, `genInline`, `genBanner`).
+- Cada CTA insertado a partir de v3.1.0 lleva atributos:
+  - `class="bcta-cta bcta-cta--{single|grid|inline|banner}"`
+  - `data-bcta-type="{product|shop_category|blog_category|blog_post}"` (CSV si grid)
+  - `data-bcta-style="{style}"`
+  - `data-bcta-target-id="{id1,id2,...}"`
+  - `data-bcta-count="N"`
+  - `data-bcta-version="3.1.0"`
+- Permite inventariar CTAs vía SQL:
+  ```sql
+  SELECT id_news, COUNT(*) AS ctas
+  FROM pwuu_prestablog_news_lang
+  WHERE content LIKE '%data-bcta-version=%'
+  GROUP BY id_news;
+  ```
+- Permite contar por tipo:
+  ```sql
+  SELECT
+    SUM(content LIKE '%bcta-cta--single%')   AS single,
+    SUM(content LIKE '%bcta-cta--grid%')     AS grid,
+    SUM(content LIKE '%bcta-cta--inline%')   AS inline_,
+    SUM(content LIKE '%bcta-cta--banner%')   AS banner
+  FROM pwuu_prestablog_news_lang;
+  ```
+
+### Changed
+- JS plugin v3.0.0 → v3.1.0.
+- Inner `margin` de los generadores movida al wrapper marker (preserva espaciado vertical original).
+
+### Notes
+- **CTAs insertados antes de v1.2.0 NO tienen marker** — invisibles a la query SQL anterior. Si hace falta inventariarlos retrospectivamente, usar firmas únicas:
+  - `single`: `'border:2px solid'` + `'display:flex;align-items:center'`
+  - `grid`: `'&#9733; Productos relacionados'`
+  - `inline`: `'border-left:4px solid'`
+  - `banner`: `'background:linear-gradient(135deg'`
+- **Compatibilidad**: el HTML insertado sigue siendo 100% inline-styles, válido dentro de TinyMCE. Sin dependencia de CSS externo del módulo.
+
+---
+
+## v1.1.0 — Abril 2026
+
+- 4 tipos de CTA: producto, categoría tienda, categoría blog, post blog.
+- 4 estilos: Single / Grid / Inline / Banner.
+- Modal 3 pasos (Estilo → Contenido → Configurar).
+- Colores recomendados por post (cuando `zeyvro_stats` activo).
+- Propuestas de copy automáticas para `blog_post`.
+- Fix `_PS_BASE_URL_` sin slash final → URLs malformadas (`zeyvro.com/blog/...`).
+
+## v1.0.0 — Marzo 2026
+
+- Versión inicial. Plugin TinyMCE para insertar CTAs producto en posts.
