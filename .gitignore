@@ -8,3 +8,7 @@ config.xml
 node_modules/
 
 CLAUDE.md
+.claude/
+.cursor/
+_docs/
+prompts/
