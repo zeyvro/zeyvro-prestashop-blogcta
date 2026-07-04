@@ -22,7 +22,7 @@ class ZeyvroBlogcta extends Module
     {
         $this->name          = 'zeyvro_blogcta';
         $this->tab           = 'administration';
-        $this->version       = '1.2.0';
+        $this->version       = '1.2.1';
         $this->author        = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => _PS_VERSION_];

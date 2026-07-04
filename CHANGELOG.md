@@ -1,5 +1,10 @@
 # blogcta — CHANGELOG
 
+## v1.2.1 — 2026-07-04
+
+### Fixed
+- config.xml `<name>` = `zeyvro_blogcta` (antes `blogcta`, no coincidía con `$this->name` ni con la carpeta). Regresión de la Tanda 2 de higiene (commit `fb98660`), rompía el install en las 3 versiones PS8/PS9 (matriz Docker 2026-07-04).
+
 ## v1.2.0 — 2026-05-15
 
 ### Added
