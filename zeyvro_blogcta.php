@@ -16,7 +16,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class ZeyvroBlogcta extends Module
+class Zeyvro_Blogcta extends Module
 {
     public function __construct()
     {

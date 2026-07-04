@@ -4,6 +4,7 @@
 
 ### Fixed
 - config.xml `<name>` = `zeyvro_blogcta` (antes `blogcta`, no coincidía con `$this->name` ni con la carpeta). Regresión de la Tanda 2 de higiene (commit `fb98660`), rompía el install en las 3 versiones PS8/PS9 (matriz Docker 2026-07-04).
+- Clase principal renombrada `ZeyvroBlogcta` → `Zeyvro_Blogcta` (preexistente, no era una regresión de hoy): PS8/PS9 exige que el nombre de la clase lleve el guion bajo del nombre del módulo (patrón oficial `Ps_Emailsubscription`, mismo fix aplicado en `zeyvro_admintweaks` v1.1.2). Sin este fix el módulo nunca instalaba, en ninguna versión.
 
 ## v1.2.0 — 2026-05-15
 
