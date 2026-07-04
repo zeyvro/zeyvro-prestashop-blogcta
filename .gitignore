@@ -3,7 +3,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
-config.xml
 /vendor/
 node_modules/
 

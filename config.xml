@@ -2,7 +2,7 @@
 <module>
     <name>blogcta</name>
     <displayName><![CDATA[Blog CTA &mdash; Insertar CTAs en posts]]></displayName>
-    <version><![CDATA[1.1.0]]></version>
+    <version><![CDATA[1.2.0]]></version>
     <description><![CDATA[A&ntilde;ade un bot&oacute;n en el editor de PrestaBlog para insertar CTAs de producto, categor&iacute;a de tienda o categor&iacute;a de blog con un clic.]]></description>
     <author><![CDATA[Zeyvro]]></author>
     <tab><![CDATA[administration]]></tab>
