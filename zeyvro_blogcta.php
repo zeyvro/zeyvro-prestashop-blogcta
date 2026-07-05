@@ -11,7 +11,6 @@
  *   - Permite SQL: SELECT id FROM prestablog_news_lang WHERE content LIKE '%data-bcta-type=%'
  *   - data-bcta-version="3.1.0" identifica CTAs insertados con la nueva versión
  */
-
 if (!defined('_PS_VERSION_')) {
     exit;
 }
@@ -20,13 +19,13 @@ class Zeyvro_Blogcta extends Module
 {
     public function __construct()
     {
-        $this->name          = 'zeyvro_blogcta';
-        $this->tab           = 'administration';
-        $this->version       = '1.2.1';
-        $this->author        = 'Zeyvro';
+        $this->name = 'zeyvro_blogcta';
+        $this->tab = 'administration';
+        $this->version = '1.2.1';
+        $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => _PS_VERSION_];
-        $this->bootstrap     = true;
+        $this->bootstrap = true;
 
         parent::__construct();
 
@@ -53,8 +52,8 @@ class Zeyvro_Blogcta extends Module
     {
         // Solo en páginas de PrestaBlog (edición de posts)
         $controller = Tools::getValue('controller');
-        $configure  = Tools::getValue('configure');
-        $module     = Tools::getValue('module');
+        $configure = Tools::getValue('configure');
+        $module = Tools::getValue('module');
 
         $isPrestaBlog = (
             str_contains(strtolower($controller), 'prestablog')
@@ -68,12 +67,14 @@ class Zeyvro_Blogcta extends Module
             return '';
         }
 
-        $ajaxUrl  = $this->context->link->getAdminLink('AdminBlogCtaAjax');
+        $ajaxUrl = $this->context->link->getAdminLink('AdminBlogCtaAjax');
         $tokenUrl = $this->context->link->getAdminLink('AdminBlogCtaAjax', true);
 
         // Detectar id_post del post que se está editando
         $idPost = (int) Tools::getValue('id_prestablog_news', 0);
-        if (!$idPost) $idPost = (int) Tools::getValue('id', 0);
+        if (!$idPost) {
+            $idPost = (int) Tools::getValue('id', 0);
+        }
 
         return '
 <link rel="stylesheet" href="' . $this->_path . 'views/css/blogcta-modal.css">
