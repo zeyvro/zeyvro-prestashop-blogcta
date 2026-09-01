@@ -1,5 +1,9 @@
 <?php
 /**
+ * @author    Zeyvro <admin@zeyvro.com>
+ * @copyright 2026 Zeyvro
+ * @license   https://opensource.org/licenses/MIT  MIT License
+ *
  * Module: zeyvro_blogcta v1.2.0
  * Descripción: Plugin TinyMCE para insertar CTAs de producto, categorías de tienda,
  *              categorías de blog y posts de PrestaBlog. 4 estilos (Single/Grid/Inline/Banner).
@@ -17,11 +21,13 @@ if (!defined('_PS_VERSION_')) {
 
 class Zeyvro_Blogcta extends Module
 {
+    public const ZV_LICENSE_TYPE = 'free';
+
     public function __construct()
     {
         $this->name = 'zeyvro_blogcta';
         $this->tab = 'administration';
-        $this->version = '1.2.1';
+        $this->version = '1.2.2';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => _PS_VERSION_];

@@ -1,4 +1,8 @@
 /**
+ * @author    Zeyvro <admin@zeyvro.com>
+ * @copyright 2026 Zeyvro
+ * @license   https://opensource.org/licenses/MIT  MIT License
+ *
  * blogcta-plugin.js v3.1.0 (2026-05-15)
  *
  * Cambios v3.1.0:

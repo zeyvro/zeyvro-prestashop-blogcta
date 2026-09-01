@@ -1,5 +1,9 @@
 <?php
 /**
+ * @author    Zeyvro <admin@zeyvro.com>
+ * @copyright 2026 Zeyvro
+ * @license   https://opensource.org/licenses/MIT  MIT License
+ *
  * AdminBlogCtaAjaxController v1.1.3
  * FIXES:
  *  - [BUG #1] searchBlogCategories(): $idShop no declarada

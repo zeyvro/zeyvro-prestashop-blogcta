@@ -1,5 +1,10 @@
 # blogcta — CHANGELOG
 
+## v1.2.2 — 2026-08-29
+
+### Changed
+- Declarado `ZV_LICENSE_TYPE = 'free'` en la clase principal (requisito fail-closed del empaquetador `build-module-zip.py`). Sin cambios de comportamiento.
+
 ## v1.2.1 — 2026-07-04
 
 ### Fixed
