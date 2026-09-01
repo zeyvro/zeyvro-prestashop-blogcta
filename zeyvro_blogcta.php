@@ -57,16 +57,17 @@ class Zeyvro_Blogcta extends Module
     public function hookDisplayBackOfficeHeader(): string
     {
         // Solo en páginas de PrestaBlog (edición de posts)
-        $controller = Tools::getValue('controller');
+        // No leer el parámetro reservado "controller" del BO: el shim de
+        // compatibilidad de zyadmin/index.php rompe el dispatch AJAX (check 39).
         $configure = Tools::getValue('configure');
         $module = Tools::getValue('module');
+        $requestUri = strtolower($_SERVER['REQUEST_URI'] ?? '');
 
         $isPrestaBlog = (
-            str_contains(strtolower($controller), 'prestablog')
-            || str_contains(strtolower($controller), 'news')
+            str_contains($requestUri, 'prestablog')
+            || str_contains($requestUri, 'news')
             || $configure === 'prestablog'
             || $module === 'prestablog'
-            || str_contains(strtolower($_SERVER['REQUEST_URI'] ?? ''), 'prestablog')
         );
 
         if (!$isPrestaBlog) {
