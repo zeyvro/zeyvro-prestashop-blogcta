@@ -16,3 +16,70 @@ Download the ZIP from the [releases page](https://github.com/zeyvro/zeyvro-prest
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+<!-- ZV-FICHA-MEDIDA:INI -->
+## Ficha técnica — ✅ MEDIDA DEL CÓDIGO 2026-09-03
+
+> Todo lo de esta sección sale de leer el código de la versión **1.2.2** en disco.
+> Fichero principal: `zeyvro_blogcta.php`.
+
+### Qué hace (respaldado por el código)
+
+- Anade un boton a la barra de TinyMCE **del editor de PrestaBlog** para insertar CTAs de producto, de categoria de tienda y de categoria de blog con un clic (literal de `$this->description`).
+- Se engancha a un unico hook, `displayBackOfficeHeader`, desde el que carga el plugin de TinyMCE.
+- Las busquedas del modal van contra `AdminBlogCtaAjaxController`, que consulta directamente las tablas de PrestaBlog.
+- El propio codigo documenta 7 bugs corregidos contra el esquema de PrestaBlog (cabecera del controlador): por ejemplo que `prestablog_news` no tiene columna `image`, o que `prestablog_categorie_lang` no tiene `actif_langue` ni `id_shop`.
+
+### Hooks
+
+| Hook registrado | Método que lo implementa |
+|---|---|
+| `displayBackOfficeHeader` | `hookDisplayBackOfficeHeader()` |
+
+### Ajustes de configuración (nombre exacto de la clave)
+
+| Clave `Configuration::` | Para qué |
+|---|---|
+| `(ninguna)` | **El modulo no usa ni una sola clave `Configuration::` propia.** Buscado en las 5 rutas. |
+
+### Tablas de base de datos
+
+- `**No crea ninguna tabla.** Verificado: 0 sentencias CREATE o DROP en `.php` y `.sql` del modulo.`
+- `Pero **lee tablas de terceros**: `prestablog_news`, `prestablog_news_lang`, `prestablog_categorie`, `prestablog_categorie_lang` - del modulo externo **PrestaBlog**, mas `product_lang`, `category_lang` e `image` del nucleo.`
+- `🔴 `zeyvro_stats_mega_builds` - **resto de SensaBien**: tabla con nomenclatura `zeyvro_stats_*` que este modulo consulta en `controllers/admin/AdminBlogCtaAjaxController.php` (lineas 285, 314, 349 y 391) **sin crearla**. Depende de que otro modulo la haya creado.`
+
+### Compatibilidad, licencia y motor de licencia
+
+| Dato | Valor medido |
+|---|---|
+| `ps_versions_compliancy` | `'min' => '8.0.0', 'max' => _PS_VERSION_` |
+| Licencia | ver cabecera del fichero principal |
+| `ZV_LICENSE_TYPE` | `'free'` |
+| `LICENSE_ENABLED` | **AUSENTE**, medido con las 3 evidencias: (1) no existe `const LICENSE_ENABLED`; (2) no existe metodo `licenseEnabled()`; (3) `find` de `*LicenseManager*` y `license_panel.tpl` en raiz, `classes/`, `controllers/`, `views/` y `sql/` -excluyendo `vendor/`, `_dist/` y `.git/`- no devuelve nada. Busqueda adicional de `lemonsqueezy|licenseKey|isLicensed|canManage`: 0 resultados. |
+| Motor de licencia LemonSqueezy | **No** |
+| `ZeyvroModuleTrait` | **No** usa el trait compartido |
+| Tab en el menú Zeyvro | controlador AJAX `AdminBlogCtaAjaxController`, sin tab de menu |
+
+### Estructura relevante
+
+- `views/js/blogcta-plugin.js` - el plugin de TinyMCE
+- `views/css/blogcta-modal.css` - el modal de seleccion
+- `controllers/admin/AdminBlogCtaAjaxController.php` - endpoint AJAX de busqueda
+
+### Afirmaciones que el código SÍ respalda
+
+> Lista de contraste para auditar contenido de marketing. Si una afirmación no está aquí, el código no la respalda.
+
+- Inserta CTAs de producto, categoria de tienda y categoria de blog desde el editor.
+- Se integra en TinyMCE via `displayBackOfficeHeader`.
+- **Depende de PrestaBlog**: sin ese modulo de terceros no tiene de donde leer.
+- No crea tablas ni usa claves de configuracion propias.
+- **Sin motor de licencia** (las 3 evidencias).
+
+### No deducible del código
+
+- Que pasa si `zeyvro_stats_mega_builds` no existe: el modulo la consulta sin crearla y sin comprobar que este.
+- Cifras de conversion de los CTAs insertados: el modulo **inserta** el CTA, no mide clics.
+<!-- ZV-FICHA-MEDIDA:FIN -->
