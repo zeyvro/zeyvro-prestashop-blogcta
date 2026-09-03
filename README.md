@@ -46,9 +46,9 @@ MIT — see [LICENSE](LICENSE).
 
 ### Tablas de base de datos
 
-- `**No crea ninguna tabla.** Verificado: 0 sentencias CREATE o DROP en `.php` y `.sql` del modulo.`
-- `Pero **lee tablas de terceros**: `prestablog_news`, `prestablog_news_lang`, `prestablog_categorie`, `prestablog_categorie_lang` - del modulo externo **PrestaBlog**, mas `product_lang`, `category_lang` e `image` del nucleo.`
-- `🔴 `zeyvro_stats_mega_builds` - **resto de SensaBien**: tabla con nomenclatura `zeyvro_stats_*` que este modulo consulta en `controllers/admin/AdminBlogCtaAjaxController.php` (lineas 285, 314, 349 y 391) **sin crearla**. Depende de que otro modulo la haya creado.`
+- **No crea ninguna tabla.** Verificado: 0 sentencias CREATE o DROP en `.php` y `.sql` del modulo.
+- Pero **lee tablas de terceros**: `prestablog_news`, `prestablog_news_lang`, `prestablog_categorie`, `prestablog_categorie_lang` - del modulo externo **PrestaBlog**, mas `product_lang`, `category_lang` e `image` del nucleo.
+- 🟡 `zeyvro_stats_mega_builds` - **resto de SensaBien** por nomenclatura: tabla que el modulo **lee pero no crea**. **La dependencia es OPCIONAL y esta guardada**, medido 2026-09-03: la linea 285 hace `SHOW TABLES LIKE` con early-return si falta (linea 287), y los dos `LEFT JOIN` (lineas 349 y 391) van dentro de `if ($this->hasMegaBuildsTable())` (lineas 346 y 388). Ese metodo (lineas 309-319) memoiza en un `static $checked`, asi que el `SHOW TABLES` corre una sola vez por peticion. Sin la tabla el modulo **se degrada, no falla**: las consultas pierden las columnas `mb.funnel` y `mb.intent` (marcadores `%EXTRA_COLS%` / `%EXTRA_JOIN%` sin sustituir) y los colores de CTA devuelven `null`. Mismo patron defensivo que `producttabs`.
 
 ### Compatibilidad, licencia y motor de licencia
 
@@ -75,11 +75,12 @@ MIT — see [LICENSE](LICENSE).
 - Inserta CTAs de producto, categoria de tienda y categoria de blog desde el editor.
 - Se integra en TinyMCE via `displayBackOfficeHeader`.
 - **Depende de PrestaBlog**: sin ese modulo de terceros no tiene de donde leer.
+- **Degrada con elegancia** si falta `zeyvro_stats_mega_builds`: comprueba con `SHOW TABLES LIKE` (memoizado) y sigue operando sin las columnas extra. Dependencia opcional, no dura.
 - No crea tablas ni usa claves de configuracion propias.
 - **Sin motor de licencia** (las 3 evidencias).
 
 ### No deducible del código
 
-- Que pasa si `zeyvro_stats_mega_builds` no existe: el modulo la consulta sin crearla y sin comprobar que este.
+- Por que la tabla se llama `zeyvro_stats_*` y no `zeyvro_blogcta_*`: el nombre pertenece a otro dominio. Quien la crea, y si esta poblada, no es deducible desde este modulo.
 - Cifras de conversion de los CTAs insertados: el modulo **inserta** el CTA, no mide clics.
 <!-- ZV-FICHA-MEDIDA:FIN -->
