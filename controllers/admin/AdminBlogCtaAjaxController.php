@@ -112,7 +112,7 @@ class AdminBlogCtaAjaxController extends ModuleAdminController
         $product = new Product((int) $row['id_product'], false, $idLang, $idShop);
         $imageUrl = '';
         if (!empty($row['id_image'])) {
-            $imageUrl = $this->context->link->getImageLink($product->link_rewrite, (int) $row['id_image'], 'home_default');
+            $imageUrl = $this->context->link->getImageLink($product->link_rewrite, (string) (int) $row['id_image'], 'home_default');
         }
         $price = Product::getPriceStatic((int) $row['id_product'], true, null, 2);
 

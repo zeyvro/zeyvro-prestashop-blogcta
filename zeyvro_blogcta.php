@@ -27,7 +27,7 @@ class Zeyvro_Blogcta extends Module
     {
         $this->name = 'zeyvro_blogcta';
         $this->tab = 'administration';
-        $this->version = '1.2.2';
+        $this->version = '1.2.3';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => _PS_VERSION_];
@@ -83,18 +83,18 @@ class Zeyvro_Blogcta extends Module
             $idPost = (int) Tools::getValue('id', 0);
         }
 
-        return '
-<link rel="stylesheet" href="' . $this->_path . 'views/css/blogcta-modal.css">
-<script>
-window.BlogCTA = {
-  ajaxUrl:  ' . json_encode($ajaxUrl) . ',
-  token:    ' . json_encode($tokenUrl) . ',
-  imgBase:  ' . json_encode(_PS_BASE_URL_ . _THEME_PROD_DIR_) . ',
-  idPost:   ' . $idPost . '
-};
-</script>
-<script src="' . $this->_path . 'views/js/blogcta-plugin.js" defer></script>
-';
+        // El HTML vive en una plantilla Smarty: el Validator oficial marca en
+        // Optimizations cualquier HTML devuelto desde PHP.
+        $this->context->smarty->assign([
+            'bcta_css_url' => $this->_path . 'views/css/blogcta-modal.css',
+            'bcta_js_url' => $this->_path . 'views/js/blogcta-plugin.js',
+            'bcta_ajax_url' => $ajaxUrl,
+            'bcta_token_url' => $tokenUrl,
+            'bcta_img_base' => _PS_BASE_URL_ . _THEME_PROD_DIR_,
+            'bcta_id_post' => $idPost,
+        ]);
+
+        return $this->context->smarty->fetch($this->local_path . 'views/templates/admin/bcta_header.tpl');
     }
 
     /* -----------------------------------------------------------------------

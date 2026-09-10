@@ -1,5 +1,14 @@
 # blogcta — CHANGELOG
 
+## v1.2.3 — 2026-09-10
+
+### Fixed
+- **Validator oficial, run 3762264.**
+  - Requirements 1: `config.xml` `<displayName>` decía «Blog CTA &mdash; Insertar CTAs en posts» y `$this->displayName` es «Zeyvro Blog CTA». Alineado al del `.php`.
+  - Optimizations 2: `hookDisplayBackOfficeHeader()` devolvía `<link>`/`<script>` como HTML crudo desde PHP. Movido a `views/templates/admin/bcta_header.tpl`; mismas variables `window.BlogCTA` (`ajaxUrl`, `token`, `imgBase`, `idPost`) y mismos ficheros CSS/JS.
+  - Compatibility 1: `LinkCore::getImageLink()` recibía el id de imagen como `int` en `AdminBlogCtaAjaxController::formatProduct()`; se pasa como `string`.
+- `upgrade/upgrade-1.2.3.php` (+ `upgrade/index.php`): sin cambios de esquema ni de datos.
+
 ## v1.2.2 — 2026-08-29
 
 ### Changed
