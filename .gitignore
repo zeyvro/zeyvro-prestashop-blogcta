@@ -12,3 +12,4 @@ CLAUDE.md
 .cursor/
 _docs/
 prompts/
+_dist/
