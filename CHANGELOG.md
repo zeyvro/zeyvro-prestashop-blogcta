@@ -1,5 +1,15 @@
 # blogcta — CHANGELOG
 
+## 1.2.4 — 2026-12-12
+
+### Cambiado (ES)
+- **Aviso de instalación con el dominio.** Al instalar o actualizar, el módulo avisa a zeyvro.com con el dominio de la tienda, la versión del módulo y las de PrestaShop y PHP. Sin correo ni nombre de tienda. El texto de la configuración lo explica. La casilla de novedades por correo (con doble opt-in) sigue igual.
+- `upgrade/upgrade-1.2.4.php` solo manda el aviso; no migra nada.
+
+### Changed (EN)
+- **Install notice with the domain.** On install or update, the module tells zeyvro.com the shop domain, the module version and the PrestaShop and PHP versions. No email or shop name. The settings text explains it. The email news checkbox (double opt-in) is unchanged.
+- `upgrade/upgrade-1.2.4.php` only sends the notice; it migrates nothing.
+
 ## v1.2.3 — 2026-09-10
 
 ### Fixed
