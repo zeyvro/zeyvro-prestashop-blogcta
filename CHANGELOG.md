@@ -5,6 +5,8 @@
 ### Cambiado (ES)
 - **Aviso de instalación con el dominio.** Al instalar o actualizar, el módulo avisa a zeyvro.com con el dominio de la tienda, la versión del módulo y las de PrestaShop y PHP. Sin correo ni nombre de tienda. Se explica en el README.
 - `upgrade/upgrade-1.2.4.php` solo manda el aviso; no migra nada.
+- Fuera la lectura de una tabla de SensaBien (`zeyvro_stats_mega_builds`): los colores del CTA salen siempre del embudo y la búsqueda de posts ya no la une.
+- Quitadas 2 traducciones antiguas del aviso que ya no existen en el código.
 
 ### Changed (EN)
 - **Install notice with the domain.** On install or update, the module tells zeyvro.com the shop domain, the module version and the PrestaShop and PHP versions. No email or shop name. Explained in the README.

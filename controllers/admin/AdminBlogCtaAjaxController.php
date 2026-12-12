@@ -273,49 +273,11 @@ class AdminBlogCtaAjaxController extends ModuleAdminController
 
     private function getCtaColors(): array
     {
-        $idPost = (int) Tools::getValue('id_post', 0);
-        $idPending = (int) Tools::getValue('id_pending', 0);
-        $idLang = (int) $this->context->language->id;
-        $idShop = (int) $this->context->shop->id;
-
-        if (!$idPost && !$idPending) {
-            return ['colors' => null];
-        }
-
-        $table = _DB_PREFIX_ . 'zeyvro_stats_mega_builds';
-        $exists = Db::getInstance()->executeS("SHOW TABLES LIKE '{$table}'");
-        if (empty($exists)) {
-            return ['colors' => null];
-        }
-
-        $where = $idPost > 0 ? "id_post = {$idPost}" : "id_pending = {$idPending}";
-        $where .= " AND id_lang = {$idLang} AND id_shop = {$idShop} AND cta_colors IS NOT NULL";
-
-        $row = Db::getInstance()->getRow(
-            "SELECT cta_colors FROM `{$table}` WHERE {$where} ORDER BY date_upd DESC"
-        );
-
-        if (!$row || empty($row['cta_colors'])) {
-            return ['colors' => null];
-        }
-        $colors = json_decode($row['cta_colors'], true);
-
-        return ['colors' => is_array($colors) ? $colors : null];
+        // v1.2.4 - Los colores por post venian de una tabla de SensaBien; el modulo de Zeyvro usa los colores por embudo.
+        return ['colors' => null];
     }
 
     // ── POSTS DE BLOG ──────────────────────────────────────────────────────
-
-    private function hasMegaBuildsTable(): bool
-    {
-        static $checked = null;
-        if ($checked !== null) {
-            return $checked;
-        }
-        $table = _DB_PREFIX_ . 'zeyvro_stats_mega_builds';
-        $checked = !empty(Db::getInstance()->executeS("SHOW TABLES LIKE '{$table}'"));
-
-        return $checked;
-    }
 
     private function searchBlogPosts(): array
     {
@@ -343,16 +305,8 @@ class AdminBlogCtaAjaxController extends ModuleAdminController
             LIMIT 8
         ";
 
-        if ($this->hasMegaBuildsTable()) {
-            $sql = str_replace('%EXTRA_COLS%', ', mb.funnel, mb.intent', $sql);
-            $sql = str_replace('%EXTRA_JOIN%',
-                'LEFT JOIN `' . _DB_PREFIX_ . "zeyvro_stats_mega_builds` mb
-                       ON mb.id_post = n.id_prestablog_news
-                      AND mb.id_lang = {$idLang} AND mb.id_shop = {$idShop}", $sql);
-        } else {
-            $sql = str_replace('%EXTRA_COLS%', ', NULL AS funnel, NULL AS intent', $sql);
-            $sql = str_replace('%EXTRA_JOIN%', '', $sql);
-        }
+        $sql = str_replace('%EXTRA_COLS%', ', NULL AS funnel, NULL AS intent', $sql);
+        $sql = str_replace('%EXTRA_JOIN%', '', $sql);
 
         $rows = Db::getInstance()->executeS($sql);
         $items = [];
@@ -385,16 +339,8 @@ class AdminBlogCtaAjaxController extends ModuleAdminController
               AND n.actif = 1
         ";
 
-        if ($this->hasMegaBuildsTable()) {
-            $sql = str_replace('%EXTRA_COLS%', ', mb.funnel, mb.intent', $sql);
-            $sql = str_replace('%EXTRA_JOIN%',
-                'LEFT JOIN `' . _DB_PREFIX_ . "zeyvro_stats_mega_builds` mb
-                       ON mb.id_post = n.id_prestablog_news
-                      AND mb.id_lang = {$idLang} AND mb.id_shop = {$idShop}", $sql);
-        } else {
-            $sql = str_replace('%EXTRA_COLS%', ', NULL AS funnel, NULL AS intent', $sql);
-            $sql = str_replace('%EXTRA_JOIN%', '', $sql);
-        }
+        $sql = str_replace('%EXTRA_COLS%', ', NULL AS funnel, NULL AS intent', $sql);
+        $sql = str_replace('%EXTRA_JOIN%', '', $sql);
 
         $row = Db::getInstance()->getRow($sql);
 
