@@ -84,3 +84,9 @@ MIT — see [LICENSE](LICENSE).
 - Por que la tabla se llama `zeyvro_stats_*` y no `zeyvro_blogcta_*`: el nombre pertenece a otro dominio. Quien la crea, y si esta poblada, no es deducible desde este modulo.
 - Cifras de conversion de los CTAs insertados: el modulo **inserta** el CTA, no mide clics.
 <!-- ZV-FICHA-MEDIDA:FIN -->
+
+## Aviso de instalación / Install notice
+
+**ES.** Al instalar o actualizar el módulo, se envía a zeyvro.com el dominio de la tienda, la versión del módulo y las versiones de PrestaShop y PHP, para saber dónde se usan nuestros módulos y qué versiones mantener. No se envía ningún correo ni dato personal, y no se avisa desde dominios locales o de pruebas. Responsable: Zeyvro (zeyvro.com). Base legal: interés legítimo (RGPD art. 6.1.f). Puedes oponerte escribiendo a admin@zeyvro.com.
+
+**EN.** When the module is installed or updated, it sends to zeyvro.com the shop domain, the module version and the PrestaShop and PHP versions, to know where our modules are used and which versions to support. No email or personal data is sent, and local or test domains are not reported. Controller: Zeyvro (zeyvro.com). Legal basis: legitimate interest (GDPR art. 6.1.f). You can object by writing to admin@zeyvro.com.
