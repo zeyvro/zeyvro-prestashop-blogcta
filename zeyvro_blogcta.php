@@ -19,16 +19,20 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 require_once __DIR__ . '/classes/ZeyvroPhoneHome.php';
+require_once __DIR__ . '/classes/ZeyvroModuleTrait.php';
 
 class Zeyvro_Blogcta extends Module
 {
+    use ZeyvroModuleTrait;
+
     public const ZV_LICENSE_TYPE = 'free';
+    public const ZV_ADS_VARIANT = 'free';
 
     public function __construct()
     {
         $this->name = 'zeyvro_blogcta';
         $this->tab = 'administration';
-        $this->version = '1.2.4';
+        $this->version = '1.3.0';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.2.1'];
@@ -110,6 +114,7 @@ class Zeyvro_Blogcta extends Module
 
     public function getContent(): string
     {
-        return $this->display(__FILE__, 'views/templates/admin/info.tpl');
+        // v1.3.0 — panel de publicidad dinamica de Zeyvro (modulo gratis): feed remoto con fallback generico.
+        return $this->display(__FILE__, 'views/templates/admin/info.tpl') . $this->renderZeyvroAds();
     }
 }
