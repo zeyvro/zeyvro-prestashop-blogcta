@@ -1,5 +1,15 @@
 # blogcta — CHANGELOG
 
+## 1.3.1 - 2026-12-12
+
+### Corregido (ES)
+-  Guardia auto-upgrade para PS 8 y PS 9.0
+- `upgrade/upgrade-1.3.1.php` invalida en OPcache solo los .php del módulo; no migra nada.
+
+### Fixed (EN)
+- Auto-upgrade guard for PS 8 and PS 9.0
+- `upgrade/upgrade-1.3.1.php` invalidates in OPcache only the module's .php files; it migrates nothing.
+
 ## 1.3.0 - 2026-12-12
 
 ### Corregido (ES)

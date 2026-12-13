@@ -37,7 +37,7 @@ class Zeyvro_Blogcta extends Module
     {
         $this->name = 'zeyvro_blogcta';
         $this->tab = 'administration';
-        $this->version = '1.3.0';
+        $this->version = '1.3.1';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.2.1'];
@@ -47,6 +47,11 @@ class Zeyvro_Blogcta extends Module
 
         $this->displayName = $this->l('Zeyvro Blog CTA');
         $this->description = $this->l('Adds a TinyMCE button to the PrestaBlog editor for inserting product, store category and blog category CTAs with one click.');
+
+        // §7.1 — Auto-upgrade al cargar el BO (PS 8 y PS 9.0.0 no aplican upgrade/*.php al subir el ZIP)
+        if (defined('_PS_ADMIN_DIR_') && !defined('ZEYVROBLOGCTA_UPGRADING')) {
+            $this->runAutoUpgrade();
+        }
     }
 
     public function install(): bool
@@ -64,6 +69,92 @@ class Zeyvro_Blogcta extends Module
     public function uninstall(): bool
     {
         return parent::uninstall();
+    }
+
+    // ─── AUTO-UPGRADE §7.1 ───────────────────────────────────────────────────
+
+    private function runAutoUpgrade(): void
+    {
+        // PS 9.1+ aplica los upgrade/*.php al subir el ZIP; PS 8 y PS 9.0.0 no. En la gestión de módulos
+        // del BO el core ya los corre (adelantarlos ahí da status=false en PS 9.1), así que ahí se omite.
+        if (self::isModuleManagerRequest()) {
+            return;
+        }
+
+        try {
+            $installed = (string) Configuration::get('ZEYVROBLOGCTA_VERSION');
+            if (!$installed || !preg_match('/^\d+\.\d+\.\d+$/', $installed)) {
+                $installed = (string) Db::getInstance()->getValue(
+                    'SELECT `version` FROM `' . _DB_PREFIX_ . 'module`
+                     WHERE `name` = "zeyvro_blogcta"'
+                );
+            }
+            if (!$installed || !preg_match('/^\d+\.\d+\.\d+$/', $installed)) {
+                return;
+            }
+            $xmlPath = dirname(__FILE__) . '/config.xml';
+            if (!file_exists($xmlPath)) {
+                return;
+            }
+            $xml = @simplexml_load_file($xmlPath);
+            if (!$xml) {
+                return;
+            }
+            $target = (string) $xml->version;
+            if (!preg_match('/^\d+\.\d+\.\d+$/', $target)) {
+                return;
+            }
+            if (version_compare($installed, $target, '>=')) {
+                return;
+            }
+            define('ZEYVROBLOGCTA_UPGRADING', true);
+            $scripts = glob(dirname(__FILE__) . '/upgrade/upgrade-*.php');
+            if ($scripts) {
+                usort($scripts, function ($a, $b) {
+                    $va = preg_replace('/.*upgrade-(.+)\.php$/', '$1', $a);
+                    $vb = preg_replace('/.*upgrade-(.+)\.php$/', '$1', $b);
+
+                    return version_compare($va, $vb);
+                });
+                foreach ($scripts as $script) {
+                    $sv = preg_replace('/.*upgrade-(.+)\.php$/', '$1', $script);
+                    if (version_compare($sv, $installed, '>') && version_compare($sv, $target, '<=')) {
+                        include_once $script;
+                        $fn = 'upgrade_module_' . str_replace('.', '_', $sv);
+                        if (function_exists($fn) && !$fn($this)) {
+                            PrestaShopLogger::addLog(
+                                'zeyvro_blogcta: upgrade script ' . $sv . ' failed',
+                                3, null, 'zeyvroblogcta', 0, true
+                            );
+
+                            return;
+                        }
+                    }
+                }
+            }
+            Configuration::updateValue('ZEYVROBLOGCTA_VERSION', $target);
+            Db::getInstance()->execute(
+                'UPDATE `' . _DB_PREFIX_ . 'module` SET `version` = "' . pSQL($target) . '"
+                 WHERE `name` = "zeyvro_blogcta"'
+            );
+            $this->clearAllCaches();
+        } catch (Throwable $t) {
+            PrestaShopLogger::addLog(
+                'zeyvro_blogcta auto-upgrade error: ' . $t->getMessage(),
+                3, null, 'zeyvroblogcta', 0, true
+            );
+        }
+    }
+
+    /**
+     * true = la petición actual es la gestión de módulos del BO (/improve/modules/…), donde
+     * ModuleManager ya ejecuta los upgrade/*.php.
+     */
+    private static function isModuleManagerRequest(): bool
+    {
+        $uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '';
+
+        return strpos($uri, '/improve/modules/') !== false;
     }
 
     /* -----------------------------------------------------------------------
