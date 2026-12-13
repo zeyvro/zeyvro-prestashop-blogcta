@@ -27,6 +27,11 @@ class Zeyvro_Blogcta extends Module
 
     public const ZV_LICENSE_TYPE = 'free';
     public const ZV_ADS_VARIANT = 'free';
+    public const ZV_TAB_CLASS = 'AdminZeyvroBlogcta';
+    public const ZV_TAB_NAME = 'Blog CTA';
+    public const ZV_TAB_ICON = 'call_to_action';
+    public const ZV_SCHEMA_TABV = 'A';
+    public const ZV_SCHEMA_KEY = 'ZEYVROBLOGCTA_TABV';
 
     public function __construct()
     {
